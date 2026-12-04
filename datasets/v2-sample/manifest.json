@@ -434,7 +434,7 @@
     "validation.jsonl": "fa366f31dc7615d4c2f450ec3ad3eb5b54942338bb8714f5e6032128d5727230"
   },
   "generated_at": "2026-01-01T00:00:00Z",
-  "generator_version": "0.4.0",
+  "generator_version": "0.4.1",
   "intent_distribution": {
     "analyze": 2,
     "answer_questions": 6,

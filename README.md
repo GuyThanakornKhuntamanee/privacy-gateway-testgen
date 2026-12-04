@@ -36,31 +36,26 @@ render Thai PDF/image attachments and verify them; there is no network access an
 no paid API at generation time.
 
 ```bash
-# from the repository root
-python -m pip install pillow reportlab pypdf   # or: pip install -e .
+python -m pip install privacy-gateway-testgen
 
-PYTHONPATH=src python -m privacy_gateway_testgen generate \
-  --config configs/default.json --out datasets/sample
-
-PYTHONPATH=src python -m privacy_gateway_testgen validate \
-  --input datasets/sample/all.jsonl --config configs/default.json
-
-PYTHONPATH=src python -m privacy_gateway_testgen evaluate \
-  --config configs/default.json --out reports --dataset-out datasets/sample
+privacy-gateway-testgen generate --out datasets/sample
+privacy-gateway-testgen validate --input datasets/sample/all.jsonl
+privacy-gateway-testgen evaluate --out reports --dataset-out datasets/sample
 ```
 
-Windows PowerShell:
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m privacy_gateway_testgen generate --config configs/default.json --out datasets/sample
-```
-
-Optional editable install:
+The default configs ship inside the package, so `--config` is optional. From a
+source checkout instead:
 
 ```bash
 python -m pip install -e .
 privacy-gateway-testgen generate --config configs/default.json --out datasets/sample
+```
+
+Windows PowerShell (running from source):
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m privacy_gateway_testgen generate --config configs/default.json --out datasets/sample
 ```
 
 ## v2: requests with real attachments

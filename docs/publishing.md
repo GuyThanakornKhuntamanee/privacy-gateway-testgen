@@ -77,3 +77,6 @@ python -m twine upload dist/*          # username: __token__
   install needs `pip download` for those as well.
 - The bundled Sarabun font (SIL OFL 1.1) ships inside the wheel with its license
   text; do not strip `assets/fonts/OFL.txt`.
+- `configs/` ships twice: the checkout path and the wheel copy under
+  `src/privacy_gateway_testgen/configs/`. `tests/test_packaging.py` fails when
+  the two differ, so copy both when editing a config.

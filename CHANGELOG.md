@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning.
 
+## [0.4.1] - 2026-12-04
+
+### Fixed
+
+- The wheel now ships `configs/` (v1 default, default policy, v2 default and
+  profiles) and the CLI resolves its default `--config` path inside the package
+  when no checkout is present, so `pip install privacy-gateway-testgen` works
+  outside a clone. Generated data is unchanged.
+
 ## [0.4.0] - 2026-11-21
 
 ### Added

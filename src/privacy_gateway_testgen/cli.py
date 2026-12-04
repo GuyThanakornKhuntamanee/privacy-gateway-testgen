@@ -19,6 +19,13 @@ from .validation import validate_dataset
 from .v2 import cli as v2_cli
 
 
+def _default_config(relative: str) -> str:
+    """Use the checkout's config when running from source, else the copy in the wheel."""
+    if os.path.exists(relative):
+        return relative
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), relative)
+
+
 def _load_cases(path: str):
     if path.endswith(".jsonl"):
         with open(path, "r", encoding="utf-8-sig") as handle:
@@ -45,7 +52,7 @@ def _apply_overrides(config: dict, args) -> dict:
 def _policy_for(config: dict, override: str = None) -> dict:
     path = override or config.get("_resolved_policy_file")
     if not path:
-        path = os.path.join("configs", "policy.default.json")
+        path = _default_config(os.path.join("configs", "policy.default.json"))
     return load_policy(path)
 
 
@@ -181,7 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     generate = sub.add_parser("generate", help="generate a dataset")
-    generate.add_argument("--config", default="configs/default.json")
+    generate.add_argument("--config", default=_default_config("configs/default.json"))
     generate.add_argument("--out", default="datasets/sample")
     generate.add_argument("--seed", type=int)
     generate.add_argument("--count", type=int)
@@ -190,7 +197,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     validate = sub.add_parser("validate", help="validate dataset schema, spans and policy labels")
     validate.add_argument("--input", nargs="+", required=True)
-    validate.add_argument("--config", default="configs/default.json")
+    validate.add_argument("--config", default=_default_config("configs/default.json"))
     validate.add_argument("--policy")
     validate.add_argument("--json", action="store_true")
     validate.set_defaults(func=cmd_validate)
@@ -200,7 +207,7 @@ def build_parser() -> argparse.ArgumentParser:
     stats.set_defaults(func=cmd_stats)
 
     evaluate = sub.add_parser("evaluate", help="run quality gates and write an evaluation report")
-    evaluate.add_argument("--config", default="configs/default.json")
+    evaluate.add_argument("--config", default=_default_config("configs/default.json"))
     evaluate.add_argument("--policy")
     evaluate.add_argument("--out", default="reports")
     evaluate.add_argument("--dataset-out")
@@ -219,7 +226,7 @@ def build_parser() -> argparse.ArgumentParser:
     list_domains.set_defaults(func=cmd_list_domains)
 
     generate_v2 = sub.add_parser("generate-v2", help="generate a file-aware schema 2.1 dataset")
-    generate_v2.add_argument("--config", default="configs/v2/default.json")
+    generate_v2.add_argument("--config", default=_default_config("configs/v2/default.json"))
     generate_v2.add_argument("--profile")
     generate_v2.add_argument("--out", default="datasets/v2-sample")
     generate_v2.add_argument("--seed", type=int)
@@ -233,7 +240,7 @@ def build_parser() -> argparse.ArgumentParser:
     validate_v2 = sub.add_parser("validate-v2", help="validate schema 2.0 cases and optionally an exported dataset")
     validate_v2.add_argument("--input", nargs="+")
     validate_v2.add_argument("--dataset")
-    validate_v2.add_argument("--config", default="configs/v2/default.json")
+    validate_v2.add_argument("--config", default=_default_config("configs/v2/default.json"))
     validate_v2.add_argument("--profile")
     validate_v2.add_argument("--policy")
     validate_v2.add_argument("--json", action="store_true")
@@ -241,7 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     report_v2 = sub.add_parser("report-v2", help="reopen a v2 dataset, verify files and write measured reports")
     report_v2.add_argument("--dataset", required=True)
-    report_v2.add_argument("--config", default="configs/v2/default.json")
+    report_v2.add_argument("--config", default=_default_config("configs/v2/default.json"))
     report_v2.add_argument("--profile")
     report_v2.add_argument("--out", default="reports/v2")
     report_v2.add_argument("--policy")
@@ -254,7 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     verify_v2.set_defaults(func=v2_cli.cmd_verify_v2)
 
     profiles_v2 = sub.add_parser("list-profiles-v2", help="print v2 generation profiles")
-    profiles_v2.add_argument("--config", default="configs/v2/default.json")
+    profiles_v2.add_argument("--config", default=_default_config("configs/v2/default.json"))
     profiles_v2.add_argument("--profile")
     profiles_v2.set_defaults(func=v2_cli.cmd_list_profiles_v2)
 

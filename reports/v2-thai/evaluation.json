@@ -309,7 +309,7 @@
   ],
   "manifest": {
     "dataset_id": "pgt2-21-thai-rendering",
-    "generator_version": "0.4.0",
+    "generator_version": "0.4.1",
     "profile": "thai-rendering",
     "schema_version": "2.1",
     "seed": 21,
